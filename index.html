@@ -19,7 +19,6 @@
     <script src="./qr.min.js"></script>
 
     <style>
-        /* colors and sizes as on delta.chat */
         :root {
             --text: #1a1a1a;
             --accent: #364e59;
@@ -63,7 +62,6 @@
             text-align: center;
         }
 
-        /* box style as on delta.chat */
         .card {
             padding: 1em 1.25em;
             border-radius: 16px;
@@ -169,70 +167,71 @@
     </div>
 </main>
 
-    <script>
-        // this is all the code of this page, there are no other scripts besides the QR code generator.
-        // invite links are `https://i.delta.chat/#<FPR>&a=<ADDR>&n=<NAME>...`,
-        // all data are in the URI fragment, which browsers never send to the server.
-        const invite = window.location.hash.substr(1);
-        const searchParams = new URLSearchParams(invite);
-        const isGroup = searchParams.get("g") || searchParams.get("b");
+<script>
+    // this is all the code of this page, there are no other scripts besides the QR code generator.
+    // invite links are `https://i.delta.chat/#<FPR>&a=<ADDR>&n=<NAME>...`,
+    // all data are in the URI fragment, which browsers never send to the server.
+    const invite = window.location.hash.substr(1);
+    const searchParams = new URLSearchParams(invite);
+    const isGroup = searchParams.get("g") || searchParams.get("b");
 
-        if (invite) {
-            const openpgp4fprStr = "OPENPGP4FPR:" + invite.replace(/&/, "#");
-            document.getElementById("dc-link").setAttribute("href", openpgp4fprStr);
-            document.getElementById("name").innerText = isGroup || searchParams.get("n") || searchParams.get("a");
-            document.getElementById("join").dataset.text = isGroup ? "JoinGroupText" : "JoinText";
-            QR.renderTextToElement(document.getElementById("qrcode"), openpgp4fprStr);
-            document.getElementById("invite").hidden = false;
-        } else {
-            document.getElementById("no-invite").hidden = false;
-        }
+    if (invite) {
+        const openpgp4fprStr = "OPENPGP4FPR:" + invite.replace(/&/, "#");
+        document.getElementById("dc-link").setAttribute("href", openpgp4fprStr);
+        document.getElementById("name").innerText = isGroup || searchParams.get("n") || searchParams.get("a");
+        document.getElementById("join").dataset.text = isGroup ? "JoinGroupText" : "JoinText";
+        QR.renderTextToElement(document.getElementById("qrcode"), openpgp4fprStr);
+        document.getElementById("invite").hidden = false;
+    } else {
+        document.getElementById("no-invite").hidden = false;
+    }
 
-        const texts = {
-            en: {
-                TitleText: 'Connect on Delta Chat',
-                JoinText: 'Say hello to',
-                JoinGroupText: 'Join',
-                ChatText: 'Open chat',
-                InstallText: 'Install Delta Chat',
-                OtherDeviceText: 'Tap if you have Delta Chat on another device',
-                ScanQRText: 'Scan to open the chat on the other device',
-            },
-            de: {
-                TitleText: 'Über Delta Chat verbinden',
-                JoinText: 'Sage Hallo zu',
-                JoinGroupText: 'Beitreten zu',
-                ChatText: 'Chat öffnen',
-                InstallText: 'Delta Chat installieren',
-                OtherDeviceText: 'Tippe falls du Delta Chat auf einem anderen Gerät hast',
-                ScanQRText: 'Scanne um den Chat auf dem anderen Gerät zu öffnen',
-            },
-            fr: {
-                TitleText: 'Connecte sur Delta Chat',
-                JoinText: 'Dis bonjour à',
-                JoinGroupText: 'Rejoindre',
-                ChatText: 'Ouvrir discussion',
-                InstallText: 'Installe Delta Chat',
-                OtherDeviceText: 'Appuyer si vous avez Delta Chat sur un autre appareil',
-                ScanQRText: "Scanner pour ouvrir la conversation sur l'autre appareil",
-            },
-            ru: {
-                TitleText: 'Общайтесь в Delta Chat',
-                JoinText: 'Поприветствовать',
-                JoinGroupText: 'Присоединиться',
-                ChatText: 'Открыть чат',
-                InstallText: 'Установить Delta Chat',
-                OtherDeviceText: 'Нажмите здесь, если Delta Chat установлен на другом устройстве',
-                ScanQRText: 'Сосканируйте код, чтобы открыть чат на другом устройстве',
-            },
-        };
+    const texts = {
+        en: {
+            TitleText: 'Connect on Delta Chat',
+            JoinText: 'Say hello to',
+            JoinGroupText: 'Join',
+            ChatText: 'Open chat',
+            InstallText: 'Install Delta Chat',
+            OtherDeviceText: 'Tap if you have Delta Chat on another device',
+            ScanQRText: 'Scan to open the chat on the other device',
+        },
+        de: {
+            TitleText: 'Über Delta Chat verbinden',
+            JoinText: 'Sage Hallo zu',
+            JoinGroupText: 'Beitreten zu',
+            ChatText: 'Chat öffnen',
+            InstallText: 'Delta Chat installieren',
+            OtherDeviceText: 'Tippe falls du Delta Chat auf einem anderen Gerät hast',
+            ScanQRText: 'Scanne um den Chat auf dem anderen Gerät zu öffnen',
+        },
+        fr: {
+            TitleText: 'Connecte sur Delta Chat',
+            JoinText: 'Dis bonjour à',
+            JoinGroupText: 'Rejoindre',
+            ChatText: 'Ouvrir discussion',
+            InstallText: 'Installe Delta Chat',
+            OtherDeviceText: 'Appuyer si vous avez Delta Chat sur un autre appareil',
+            ScanQRText: "Scanner pour ouvrir la conversation sur l'autre appareil",
+        },
+        ru: {
+            TitleText: 'Общайтесь в Delta Chat',
+            JoinText: 'Поприветствовать',
+            JoinGroupText: 'Присоединиться',
+            ChatText: 'Открыть чат',
+            InstallText: 'Установить Delta Chat',
+            OtherDeviceText: 'Нажмите здесь, если Delta Chat установлен на другом устройстве',
+            ScanQRText: 'Сосканируйте код, чтобы открыть чат на другом устройстве',
+        },
+    };
 
-        // use the first browser language we have texts for; english for anything missing
-        const lang = navigator.languages.map(l => l.substr(0, 2)).find(l => texts[l]) || "en";
-        const t = Object.assign({}, texts.en, texts[lang]);
-        document.documentElement.lang = lang;
-        document.title = t.TitleText;
-        document.querySelectorAll("[data-text]").forEach(e => e.innerHTML = t[e.dataset.text]);
-    </script>
+    // use the first browser language we have texts for; english for anything missing
+    const lang = navigator.languages.map(l => l.substr(0, 2)).find(l => texts[l]) || "en";
+    const t = Object.assign({}, texts.en, texts[lang]);
+    document.documentElement.lang = lang;
+    document.title = t.TitleText;
+    document.querySelectorAll("[data-text]").forEach(e => e.innerHTML = t[e.dataset.text]);
+</script>
+
 </body>
 </html>
