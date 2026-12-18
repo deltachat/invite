@@ -150,7 +150,7 @@
 
     <div id="invite" hidden>
         <div class="card">
-            <h2><span id="join"></span> <b id="name"></b> 👋</h2>
+            <h2><span id="join"></span> <b id="name"></b>&nbsp;👋</h2>
             <ol>
                 <li><a class="button" href="https://get.delta.chat" target="_blank" data-text="InstallText"></a></li>
                 <li><a class="button" id="dc-link" href="" data-text="ChatText"></a></li>
@@ -163,9 +163,9 @@
         </details>
     </div>
 
-    <div id="no-invite" hidden>
-        <p data-text="CreateText"></p>
-        <a class="button" href="https://get.delta.chat" target="_blank" data-text="InstallText"></a>
+    <div id="no-invite" class="card" hidden>
+        <h2><span data-text="JoinText"></span> <b>Delta&nbsp;Chat</b>&nbsp;👋</h2>
+        <p><a class="button" href="https://get.delta.chat" target="_blank" data-text="InstallText"></a></p>
     </div>
 </main>
 
@@ -191,7 +191,6 @@
         const texts = {
             en: {
                 TitleText: 'Connect on Delta Chat',
-                CreateText: 'To create an invite link, open Delta Chat and select <b>QR code → Share Invite Link</b>',
                 JoinText: 'Say hello to',
                 JoinGroupText: 'Join',
                 ChatText: 'Open chat',
@@ -201,7 +200,6 @@
             },
             de: {
                 TitleText: 'Über Delta Chat verbinden',
-                CreateText: 'Um einen Einladungslink zu erstellen, öffne Delta Chat und wähle <b>QR-Code → Einladungslink teilen</b>',
                 JoinText: 'Sage Hallo zu',
                 JoinGroupText: 'Beitreten zu',
                 ChatText: 'Chat öffnen',
@@ -211,7 +209,6 @@
             },
             fr: {
                 TitleText: 'Connecte sur Delta Chat',
-                CreateText: "Pour créer un lien d'invitation, ouvre Delta Chat et sélectionne <b>QR code → Partager le lien d'invitation</b>",
                 JoinText: 'Dis bonjour à',
                 JoinGroupText: 'Rejoindre',
                 ChatText: 'Ouvrir discussion',
@@ -221,7 +218,6 @@
             },
             ru: {
                 TitleText: 'Общайтесь в Delta Chat',
-                CreateText: 'Чтобы создать ссылку-приглашение, откройте Delta Chat и выберите <b>QR-код → Поделиться ссылкой-приглашением</b>',
                 JoinText: 'Поприветствовать',
                 JoinGroupText: 'Присоединиться',
                 ChatText: 'Открыть чат',

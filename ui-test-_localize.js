@@ -19,7 +19,9 @@ const kDefaultRoute = 'file://' + __dirname + '/index.html';
 
     context('without info', () => {
 
-      it('localizes create-hint', async () => expect(await page.locator('#no-invite p').innerHTML()).toEqual(t.CreateText));
+      it('localizes say hello', () => expect(page.locator('#no-invite h2')).toHaveText(t.JoinText + ' Delta\u00a0Chat\u00a0👋'));
+
+      it('localizes install', () => expect(page.locator('#no-invite .button')).toHaveText(t.InstallText));
 
     });
 
