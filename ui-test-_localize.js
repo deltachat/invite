@@ -7,7 +7,7 @@ const kDefaultRoute = 'file://' + __dirname + '/index.html';
     let t;
 
     before(async () => {
-      await DCVisit(kDefaultRoute + '?lang=' + lang);
+      await DCVisit(kDefaultRoute, lang);
       t = await page.evaluate(() => t);
     });
 
@@ -25,7 +25,7 @@ const kDefaultRoute = 'file://' + __dirname + '/index.html';
 
     context('with info', () => {
 
-      before(() => DCVisit(kDefaultRoute + '?lang=' + lang + '#&a=alfa&n=' + Math.random().toString()));
+      before(() => DCVisit(kDefaultRoute + '#&a=alfa&n=' + Math.random().toString(), lang));
 
       it('localizes join', () => expect(page.locator('#join')).toHaveText(t.JoinText));
 
@@ -39,7 +39,7 @@ const kDefaultRoute = 'file://' + __dirname + '/index.html';
 
     context('with info (group)', () => {
 
-      before(() => DCVisit(kDefaultRoute + '?lang=' + lang + '#&g=' + Math.random().toString()));
+      before(() => DCVisit(kDefaultRoute + '#&g=' + Math.random().toString(), lang));
 
       it('localizes group join', () => expect(page.locator('#join')).toHaveText(t.JoinGroupText));
 
@@ -47,7 +47,7 @@ const kDefaultRoute = 'file://' + __dirname + '/index.html';
 
     context('with info (broadcast)', () => {
 
-      before(() => DCVisit(kDefaultRoute + '?lang=' + lang + '#&b=' + Math.random().toString()));
+      before(() => DCVisit(kDefaultRoute + '#&b=' + Math.random().toString(), lang));
 
       it('localizes broadcast join', () => expect(page.locator('#join')).toHaveText(t.JoinGroupText));
 

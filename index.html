@@ -14,7 +14,7 @@
 
     <meta name="twitter:card" content="summary_large_image">
 
-    <link rel="icon" href="identity.svg" sizes="any" type="image/svg+xml">
+    <link rel="icon" href="logo.svg" sizes="any" type="image/svg+xml">
 
     <script src="./qr.min.js"></script>
 
@@ -133,7 +133,7 @@
 
 <header>
     <a class="logo" href="https://delta.chat">
-        <img src="identity.svg" width="32" height="32" alt="" />
+        <img src="logo.svg" width="32" height="32" alt="" />
         <span class="logo-text">Delta Chat</span>
     </a>
 </header>
@@ -231,9 +231,8 @@
             },
         };
 
-        // use `?lang=xx` or the first browser language we have texts for; english for anything missing
-        const lang = [new URLSearchParams(window.location.search).get("lang"), ...navigator.languages]
-            .map(l => l && l.substr(0, 2)).find(l => texts[l]) || "en";
+        // use the first browser language we have texts for; english for anything missing
+        const lang = navigator.languages.map(l => l.substr(0, 2)).find(l => texts[l]) || "en";
         const t = Object.assign({}, texts.en, texts[lang]);
         document.documentElement.lang = lang;
         document.title = t.TitleText;
