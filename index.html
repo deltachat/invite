@@ -64,9 +64,16 @@
 
         main {
             max-width: 420px;
-            margin: 2em auto;
+            margin: 3em auto;
             padding: 0 1em;
             text-align: center;
+        }
+
+        /* box style as on delta.chat */
+        .card {
+            padding: 1em 1.25em;
+            border-radius: 16px;
+            background: var(--surface);
         }
 
         h2 {
@@ -100,7 +107,7 @@
             border-radius: 50%;
             text-align: center;
             color: var(--accent);
-            background: var(--surface);
+            background: #fff;
         }
 
         .button {
@@ -148,11 +155,13 @@
     </noscript>
 
     <div id="invite" hidden>
-        <h2><span id="join"></span> <b id="name"></b> 👋</h2>
-        <ol>
-            <li><a class="button download" href="https://get.delta.chat" target="_blank"></a></li>
-            <li><a class="button" id="dc-link" href=""></a></li>
-        </ol>
+        <div class="card">
+            <h2><span id="join"></span> <b id="name"></b> 👋</h2>
+            <ol>
+                <li><a class="button download" href="https://get.delta.chat" target="_blank"></a></li>
+                <li><a class="button" id="dc-link" href=""></a></li>
+            </ol>
+        </div>
         <details>
             <summary class="other-device"></summary>
             <div id="qrcode"></div>
