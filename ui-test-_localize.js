@@ -32,17 +32,9 @@ Object.entries(require('fs').readdirSync(require('path').join(__dirname, 'i18n')
 
     context('without info', () => {
 
-      it('localizes form-blurb', () => expect(page.locator('.form-blurb')).toHaveText(t('FormBlurbText')));
-
-      it('localizes step-code', async () => expect(await page.evaluate(() => {
-          return document.querySelector('.step-code').innerHTML
-        })).toEqual(t('StepCodeText')));
-
-      it('localizes step-paste', () => expect(page.locator('.step-paste')).toHaveText(t('StepPasteText')));
-
-      it('localizes step-share', () => expect(page.locator('.step-share')).toHaveText(t('StepShareText')));
-
-      it('localizes share-link', () => expect(page.locator('.share-link')).toHaveText(t('ShareLinkText')));
+      it('localizes create-hint', async () => expect(await page.evaluate(() => {
+          return document.querySelector('.create-hint').innerHTML
+        })).toEqual(t('CreateText')));
 
     });
 
@@ -52,7 +44,7 @@ Object.entries(require('fs').readdirSync(require('path').join(__dirname, 'i18n')
 
       it('localizes join', () => expect(page.locator('#join')).toHaveText(t('JoinText')));
 
-      it('localizes download', () => expect(page.locator('.download')).toHaveText(t('DownloadText')));
+      it('localizes download', () => expect(page.locator('#invite .download')).toHaveText(t('DownloadText')));
 
       it('localizes chat', () => expect(page.locator('#dc-link')).toHaveText(t('ChatText')));
 

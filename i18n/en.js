@@ -2,11 +2,7 @@ Object.assign((typeof window === 'undefined' ? module.exports : window).i18n = (
   en: {
     TitleText: 'Connect on Delta Chat',
     DescriptionText: 'Delta Chat is a messaging app that works over e-mail.',
-    FormBlurbText: 'Create a Delta Chat invite link',
-    StepCodeText: 'Open Delta Chat, then navigate to <b>QR code → Show QR Invite Code → Copy to Clipboard</b>',
-    StepPasteText: 'Paste into the following field:',
-    StepShareText: 'Share the generated link over any channel',
-    ShareLinkText: 'Open link',
+    CreateText: 'To create an invite link, open Delta Chat and select <b>QR code → Share Invite Link</b>',
     JoinText: 'Say hello to',
     JoinGroupText: 'Join',
     ChatText: 'Open chat',
