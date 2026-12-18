@@ -31,6 +31,12 @@ by that, no user data is sent to the server.
 <https://i.delta.chat> does not get any user data that way
 and only exists to deliver some static files.
 
+To check that yourself:
+all code is in the one `<script>` at the end of [`index.html`](index.html), easy to read;
+the only other script is the QR code generator `qr.min.js`, compiled from [`qr-src`](qr-src).
+Also, the network tab of your browser's developer tools shows
+that the page makes no requests after loading.
+
 
 ### Developing
 
