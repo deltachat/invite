@@ -29,7 +29,7 @@ const kDefaultRoute = 'file://' + __dirname + '/index.html';
 
       it('localizes join', () => expect(page.locator('#join')).toHaveText(t.JoinText));
 
-      it('localizes download', () => expect(page.locator('#invite [href="https://get.delta.chat"]')).toHaveText(t.DownloadText));
+      it('localizes install', () => expect(page.locator('#invite [href="https://get.delta.chat"]')).toHaveText(t.InstallText));
 
       it('localizes chat', () => expect(page.locator('#dc-link')).toHaveText(t.ChatText));
 
