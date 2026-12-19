@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Message privately on Delta Chat</title>
+    <meta name="description" content="Tap the invite link to start">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="apple-itunes-app" content="app-id=1459523234">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Message privately on Delta Chat">
+    <meta property="og:image" content="https://invite.delta.chat/social.png">
+    <meta property="og:url" content="https://i.delta.chat">
+
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" href="logo.svg" sizes="any" type="image/svg+xml">
+
+    <script src="./qr.min.js"></script>
+
+    <style>
+        :root {
+            --text: #1a1a1a;
+            --accent: #364e59;
+            --link: #0077b6;
+            --surface: #f0f0f0;
+            --border: #e5e5e5;
+        }
+
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            font-size: 1.0625rem;
+            line-height: 1.5;
+            color: var(--text);
+        }
+
+        a {
+            color: var(--link);
+            text-decoration: none;
+        }
+
+        header {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        main {
+            max-width: 420px;
+            margin: 3em auto;
+            padding: 0 1em;
+            text-align: center;
+        }
+
+        .card {
+            padding: 1em 1.25em;
+            border-radius: 16px;
+            background: var(--surface);
+        }
+
+        h2 {
+            font-size: 1.65rem;
+            font-weight: normal;
+            line-height: 1.2;
+            margin-bottom: 1.2em;
+        }
+
+        ol {
+            display: grid;
+            justify-content: center;
+            gap: 1em;
+            padding: 0;
+            text-align: start;
+            list-style: none;
+            counter-reset: step;
+        }
+
+        ol li {
+            display: flex;
+            align-items: center;
+            gap: 1em;
+            counter-increment: step;
+        }
+
+        ol li::before {
+            content: counter(step);
+            flex: none;
+            width: 2.5em;
+            line-height: 2.5em;
+            border-radius: 50%;
+            text-align: center;
+            font-weight: 600;
+            background: #ddd;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 0.4em 1.1em;
+            border-radius: 999px;
+            font-weight: 600;
+            color: #fff;
+            background: var(--accent);
+        }
+
+        #invite .button {
+            flex: 1;
+            text-align: center;
+        }
+
+        details {
+            margin-top: 3em;
+        }
+
+        summary {
+            cursor: pointer;
+            color: var(--link);
+        }
+
+        #qrcode {
+            width: 60%;
+            min-width: 200px;
+            margin: 1em auto;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <a class="logo" href="https://delta.chat">
+        <img src="logo.svg" width="32" height="32" alt="" />
+        <span class="logo-text">Delta Chat</span>
+    </a>
+</header>
+
+<main>
+    <noscript>
+        <div class="card">
+            <h2>You've disabled JavaScript &ndash;<br>no problem:</h2>
+            <ol>
+                <li><a class="button" href="https://get.delta.chat" target="_blank">Install Delta Chat</a></li>
+                <li><span><b>Copy</b> the URL of this browser window, including all text behind the <b>#</b></span></li>
+                <li><span>In Delta Chat, choose <b>Scan QR Code → Paste from Clipboard</b></span></li>
+            </ol>
+        </div>
+    </noscript>
+
+    <div id="invite" hidden>
+        <div class="card">
+            <h2><span id="join"></span> <b id="name"></b>&nbsp;👋</h2>
+            <ol>
+                <li><a class="button" href="https://get.delta.chat" target="_blank" data-text="InstallText"></a></li>
+                <li><a class="button" id="dc-link" href="" data-text="ChatText"></a></li>
+            </ol>
+        </div>
+        <details>
+            <summary data-text="OtherDeviceText"></summary>
+            <div id="qrcode"></div>
+            <p data-text="ScanQRText"></p>
+        </details>
+    </div>
+
+    <div id="no-invite" class="card" hidden>
+        <h2><span data-text="JoinText"></span> <b>Delta&nbsp;Chat</b>&nbsp;👋</h2>
+        <p><a class="button" href="https://get.delta.chat" target="_blank" data-text="InstallText"></a></p>
+    </div>
+</main>
+
+<script>
+    // this is all the code of this page, there are no other scripts besides the QR code generator.
+    // invite links are `https://i.delta.chat/#<FPR>&a=<ADDR>&n=<NAME>...`,
+    // all data are in the URI fragment, which browsers never send to the server.
+    const invite = window.location.hash.substr(1);
+    const searchParams = new URLSearchParams(invite);
+    const isGroup = searchParams.get("g") || searchParams.get("b");
+
+    if (invite) {
+        const openpgp4fprStr = "OPENPGP4FPR:" + invite.replace(/&/, "#");
+        document.getElementById("dc-link").setAttribute("href", openpgp4fprStr);
+        document.getElementById("name").innerText = isGroup || searchParams.get("n") || searchParams.get("a");
+        document.getElementById("join").dataset.text = isGroup ? "JoinGroupText" : "JoinText";
+        QR.renderTextToElement(document.getElementById("qrcode"), openpgp4fprStr);
+        document.getElementById("invite").hidden = false;
+    } else {
+        document.getElementById("no-invite").hidden = false;
+    }
+
+    const texts = {
+        en: {
+            TitleText: 'Connect on Delta Chat',
+            JoinText: 'Say hello to',
+            JoinGroupText: 'Join',
+            ChatText: 'Open chat',
+            InstallText: 'Install Delta Chat',
+            OtherDeviceText: 'Tap if you have Delta Chat on another device',
+            ScanQRText: 'Scan to open the chat on the other device',
+        },
+        de: {
+            TitleText: 'Über Delta Chat verbinden',
+            JoinText: 'Sage Hallo zu',
+            JoinGroupText: 'Beitreten zu',
+            ChatText: 'Chat öffnen',
+            InstallText: 'Delta Chat installieren',
+            OtherDeviceText: 'Tippe falls du Delta Chat auf einem anderen Gerät hast',
+            ScanQRText: 'Scanne um den Chat auf dem anderen Gerät zu öffnen',
+        },
+        fr: {
+            TitleText: 'Connecte sur Delta Chat',
+            JoinText: 'Dis bonjour à',
+            JoinGroupText: 'Rejoindre',
+            ChatText: 'Ouvrir discussion',
+            InstallText: 'Installe Delta Chat',
+            OtherDeviceText: 'Appuyer si vous avez Delta Chat sur un autre appareil',
+            ScanQRText: "Scanner pour ouvrir la conversation sur l'autre appareil",
+        },
+        ru: {
+            TitleText: 'Общайтесь в Delta Chat',
+            JoinText: 'Поприветствовать',
+            JoinGroupText: 'Присоединиться',
+            ChatText: 'Открыть чат',
+            InstallText: 'Установить Delta Chat',
+            OtherDeviceText: 'Нажмите здесь, если Delta Chat установлен на другом устройстве',
+            ScanQRText: 'Сосканируйте код, чтобы открыть чат на другом устройстве',
+        },
+    };
+
+    // use the first browser language we have texts for; english for anything missing
+    const lang = navigator.languages.map(l => l.substr(0, 2)).find(l => texts[l]) || "en";
+    const t = Object.assign({}, texts.en, texts[lang]);
+    document.documentElement.lang = lang;
+    document.title = t.TitleText;
+    document.querySelectorAll("[data-text]").forEach(e => e.innerHTML = t[e.dataset.text]);
+</script>
+
+</body>
+</html>
