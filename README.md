@@ -9,12 +9,12 @@ to scan each other's QR code to get in contact or to join groups.
 You can share these links over any 3rd party platform that allows direct messaging.
 Avoid sharing the links publicly.
 
-If recipients taps the links, they are
+If recipients tap the links, they are
 either offered to install Delta Chat and tap an "Open Chat" link
 or, depending on the platform, an installed Delta Chat opens directly.
 
-The links contain the same data as Delta Chat's [OPENPPG4FPR](https://github.com/deltachat/interface/blob/master/uri-schemes.md#openpgp4fpr-) QR codes,
-but with OPENPGP4FPR scheme removed.
+The links contain the same data as Delta Chat's [OPENPGP4FPR](https://github.com/deltachat/interface/blob/master/uri-schemes.md#openpgp4fpr-) QR codes,
+but with OPENPGP4FPR scheme removed and the first `#` written as `&`.
 
 Example:
 
@@ -25,8 +25,10 @@ https://i.delta.chat/#807051AD3E806754D35B209D788D9A0DDEAC3DB7&a=alice%40example
 To create real invite links,
 open Delta Chat and select **QR code → Share Invite Link**
 
-Note, that all data are added to the [URI Fragment](https://en.wikipedia.org/wiki/URI_fragment),
-by that, no user data is sent to the server.
+## Privacy
+
+All data are added to the [URI Fragment](https://en.wikipedia.org/wiki/URI_fragment),
+the part after the `#`, which browsers never send to the server.
 
 <https://i.delta.chat> does not get any user data that way
 and only exists to deliver some static files.
@@ -39,12 +41,27 @@ Also, the network tab of your browser's developer tools shows
 that the page makes no requests after loading.
 
 
-### Developing
+## Translations
+
+The texts are in `texts` at the end of [`index.html`](index.html).
+To add a language, copy the `en` block, translate the texts
+and add the language code to the list in [`ui-test-_localize.js`](ui-test-_localize.js).
+The page uses the first browser language it has texts for, English otherwise.
+
+
+## Developing
 
 You can clone this repository, edit the files and open `index.html` -
 as everything's static[^1], you can test and play around.
 Even "Open Chat" should work if Delta Chat is installed.
 
-However, note, that local or other sever's links cannot open Delta Chat directly.
+However, note, that local or other server's links cannot open Delta Chat directly.
 
-[^1]: if you want to change the qr code library `qr.min.js`, you instead need to edit it's source in src and then run `npm run build-qr-generator` to recompile it.
+To try an invite, add one after the `#`,
+e.g. `index.html#807051AD3E806754D35B209D788D9A0DDEAC3DB7&a=alice%40example.org&n=Alice`,
+and reload the page - changing only the part after the `#` does not reload it.
+To try another language, change the language order in your browser's settings.
+
+To run the tests, use `npm install` and `npm test`.
+
+[^1]: if you want to change the qr code library `qr.min.js`, you instead need to edit its source in `qr-src` and then run `npm run build-qr-generator` to recompile it.
