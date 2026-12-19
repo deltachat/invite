@@ -20,9 +20,9 @@
     <style>
         body {
             margin: 0;
+            line-height: 1.5;
             font-family: system-ui, sans-serif;
             font-size: 1.0625rem;
-            line-height: 1.5;
             color: #1a1a1a;
         }
 
@@ -38,8 +38,8 @@
 
         .logo {
             display: flex;
-            align-items: center;
             justify-content: center;
+            align-items: center;
             gap: 8px;
             font-size: 1.25rem;
             font-weight: 700;
@@ -60,47 +60,47 @@
         }
 
         h2 {
+            margin-bottom: 1.2em;
+            line-height: 1.2;
             font-size: 1.65rem;
             font-weight: normal;
-            line-height: 1.2;
-            margin-bottom: 1.2em;
         }
 
         ol {
+            counter-reset: step;
+            list-style: none;
             display: grid;
             justify-content: center;
             gap: 1em;
             padding: 0;
             text-align: start;
-            list-style: none;
-            counter-reset: step;
         }
 
         li {
+            counter-increment: step;
             display: flex;
             align-items: center;
             gap: 1em;
-            counter-increment: step;
         }
 
         li::before {
             content: counter(step);
             flex: none;
             width: 2.5em;
-            line-height: 2.5em;
             border-radius: 50%;
-            text-align: center;
-            font-weight: 600;
             background: #ddd;
+            text-align: center;
+            line-height: 2.5em;
+            font-weight: 600;
         }
 
         .button {
             display: inline-block;
             padding: 0.4em 1.1em;
             border-radius: 999px;
+            background: #364e59;
             font-weight: 600;
             color: #fff;
-            background: #364e59;
         }
 
         #invite .button {
@@ -113,8 +113,8 @@
         }
 
         summary {
-            cursor: pointer;
             color: #0077b6;
+            cursor: pointer;
         }
 
         #qrcode {
