@@ -13,193 +13,123 @@
     <meta property="og:url" content="https://i.delta.chat">
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta property="twitter:site" content="@delta_chat">
 
-    <link rel="icon" href="identity.svg" sizes="any" type="image/svg+xml">
+    <link rel="icon" href="logo.svg" sizes="any" type="image/svg+xml">
 
     <script src="./qr.min.js"></script>
-    <script src="./i18n/i18next.min.js"></script>
-    <script src="./i18n/i18nextBrowserLanguageDetector.min.js"></script>
-    <script src="./i18n/de.js"></script>
-    <script src="./i18n/en.js"></script>
-    <script src="./i18n/fr.js"></script>
-    <script src="./i18n/ru.js"></script>
 
     <style>
         :root {
-            --pad: 8px;
-            --dc-color-1: rgb(119, 136, 143);
-            --dc-color-2: rgb(54, 78, 89);
-            --dc-gradient: linear-gradient(120deg, var(--dc-color-1), var(--dc-color-2));
+            --text: #1a1a1a;
+            --accent: #364e59;
+            --link: #0077b6;
+            --surface: #f0f0f0;
+            --border: #e5e5e5;
         }
 
         body {
             margin: 0;
-
-            font-family: Arial,Avant Garde,Avantgarde,Century Gothic,CenturyGothic,AppleGothic,sans-serif;
-            font-size: 12pt;
-
-            background: url('background.jpg');
-            background-size: 500px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            font-size: 1.0625rem;
+            line-height: 1.5;
+            color: var(--text);
         }
 
         a {
-            color: #1e6bb8;
+            color: var(--link);
             text-decoration: none;
         }
 
-        hr {
-            border: 1px solid #ddd;
-            border-bottom: none;
-        }
-
         header {
-            padding: var(--pad);
-            font-family: Arial, 'Helvetica Neue', Helvetica;
-            font-size: 18pt;
-            background: var(--dc-gradient);
-            box-shadow: 0px 0px 3px #888;
-        }
-
-        header a {
-            font-weight: bold;
-            color: white;
-        }
-
-        h2 {
-            font-weight: normal;
-            font-size: 18pt;
-            text-align: center;
-            margin-bottom: 2em;
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
         }
 
         .logo {
             display: flex;
             align-items: center;
             justify-content: center;
+            gap: 8px;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text);
         }
 
-        .logo img {
-            margin-right: var(--pad);
+        main {
+            max-width: 420px;
+            margin: 3em auto;
+            padding: 0 1em;
+            text-align: center;
         }
 
-        #box {
-           border-radius: 16px;
-           background: white;
-           padding: 15px;
-           box-shadow: 0px 0px 10px #ccc;
-
-           max-width: 420px;
-           margin-left: auto;
-           margin-top: 32px;
-           margin-right: auto;
+        .card {
+            padding: 1em 1.25em;
+            border-radius: 16px;
+            background: var(--surface);
         }
 
-        #box p {
-           text-align: center;
+        h2 {
+            font-size: 1.65rem;
+            font-weight: normal;
+            line-height: 1.2;
+            margin-bottom: 1.2em;
         }
-
-        #box li {
-           margin-bottom: 40px;
-        }
-
-        @media (max-width: 450px) {
-
-            #box {
-                margin: 15px;
-            }
-        }
-
-        #dc-link, .download, .share-link {
-            padding: 10px;
-            border-radius: 30px;
-            font-size: 10pt;
-            font-weight: bold;
-            text-transform: uppercase;
-            text-decoration: none;
-            color: white;
-            background: var(--dc-gradient);
-        }
-
-        /* circle numbers for ol https://jsfiddle.net/j2gK8/  */
 
         ol {
-            display: block;
+            display: grid;
+            justify-content: center;
+            gap: 1em;
+            padding: 0;
+            text-align: start;
             list-style: none;
-            counter-reset: numList;
-            position: relative;
-            left: 100px;
-        }
-
-        ol {
-            left: 30px;
-            width: 80%;
-        }
-
-        @media (max-width: 450px) {
-
-            ol {
-                left: 30px;
-            }
-
-            form ol {
-                left:  10px;
-            }
+            counter-reset: step;
         }
 
         ol li {
-            display: block;
-            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 1em;
+            counter-increment: step;
         }
 
-        ol li:before {
-            --circle-size: 44px;
-            counter-increment: numList;
-            content: counter(numList);
-
-            width: var(--circle-size);
-            height: var(--circle-size);
-            line-height: var(--circle-size);
-            position: absolute;
-            left: -60px;
-            top: -10px;
-            border-radius: 999px;
-
-            color: var(--dc-color-2);
-            background: #f4f4f4;
-            font-size: 14pt;
+        ol li::before {
+            content: counter(step);
+            flex: none;
+            width: 2.5em;
+            line-height: 2.5em;
+            border-radius: 50%;
             text-align: center;
+            font-weight: 600;
+            background: #ddd;
         }
 
-        textarea {
-            width: 80%;
-            height: 4.5em;
+        .button {
+            display: inline-block;
+            padding: 0.4em 1.1em;
+            border-radius: 999px;
+            font-weight: 600;
+            color: #fff;
+            background: var(--accent);
         }
 
-        .hidden {
-            display: none;
+        #invite .button {
+            flex: 1;
+            text-align: center;
         }
 
         details {
-            margin-top: 4em;
-            text-align: center;
+            margin-top: 3em;
         }
 
-        details summary {
+        summary {
             cursor: pointer;
-            font-size: 11pt;
-            text-decoration: none;
+            color: var(--link);
         }
 
-        details summary:hover {
-            text-decoration: underline;
-        }
-
-        details #qrcode {
-            min-width: 200px;
+        #qrcode {
             width: 60%;
-            padding-top: 1em;
-            margin: auto;
+            min-width: 200px;
+            margin: 1em auto;
         }
     </style>
 </head>
@@ -207,150 +137,138 @@
 
 <header>
     <a class="logo" href="https://delta.chat">
-        <img src="identity.svg" aria-hidden="true" />
+        <img src="logo.svg" width="32" height="32" alt="" />
         <span class="logo-text">Delta Chat</span>
     </a>
 </header>
 
-    <div id="box">
-        <noscript>
-            <div>
-                <h2><b>Say hello 👋 to ...</b> you've disabled JavaScript, no problem:</h2>
-                <ol>
-                    <li><a class="download" href="https://get.delta.chat" target="_blank">Download Delta Chat</a></li>
-                    <li><b>Copy</b> the URL of this browser window to the <b>clipboard, </b> including all text behind the <b>#</b></li>
-                    <li>In Delta Chat, select <b>QR Code → Scan QR Code → Paste from Clipboard</b> and start chatting</li>
-                </ol>
-            </div>
-        </noscript>
-
-        <form class="hidden">
-
-            <h2 class="form-blurb"></h2>
-
+<main>
+    <noscript>
+        <div class="card">
+            <h2>You've disabled JavaScript &ndash;<br>no problem:</h2>
             <ol>
-                <li class="step-code"></li>
-                <li>
-                    <span class="step-paste"></span>
-                    <br>
-                    <textarea autofocus oninput="textareaInput(this.value)"></textarea>
-                </li>
-                <li>
-                    <span class="step-share"></span>
-                    <br>
-                    <br>
-                    <a class="share-link hidden" target="_blank" href=""></a>
-                </li>
+                <li><a class="button" href="https://get.delta.chat" target="_blank">Install Delta Chat</a></li>
+                <li><span><b>Copy</b> the URL of this browser window, including all text after the <b>#</b></span></li>
+                <li><span>In Delta Chat, <b>paste</b> it where you scan QR codes</span></li>
             </ol>
-
-        </form>
-
-        <div id="say-hello" class="hidden">
-        <h2>
-            <span id="join">Say hello to</span>
-            <b id="name">NAME</b>
-            👋
-        </h2>
-
-        <ol>
-            <li>
-                <a class="download" href="https://get.delta.chat" target="_blank">Download Delta Chat</a>
-            </li>
-            <li>
-                <a id="dc-link" href="">Open chat</a>
-            </li>
-        </ol>
-
-        <details>
-            <summary class="other-device">Tap if you have Delta Chat on another device</summary>
-
-            <div id="qrcode"></div>
-
-            <p>
-                <i class="scan-qr">Scan to open the chat on the other device</i>
-            </p>
-        </details>
-
         </div>
+    </noscript>
+
+    <div id="invite" hidden>
+        <div class="card">
+            <h2><span id="join"></span> <b id="name"></b>&nbsp;👋</h2>
+            <ol>
+                <li><a class="button" href="https://get.delta.chat" target="_blank" data-text="InstallText"></a></li>
+                <li><a class="button" id="dc-link" href="" data-text="ChatText"></a></li>
+            </ol>
+        </div>
+        <details>
+            <summary data-text="OtherDeviceText"></summary>
+            <div id="qrcode"></div>
+            <p data-text="ScanQRText"></p>
+        </details>
     </div>
 
-    <script>
-        const searchParams = new URLSearchParams(window.location.hash.substr(1));
+    <div id="no-invite" class="card" hidden>
+        <h2><span data-text="JoinText"></span> <b>Delta&nbsp;Chat</b>&nbsp;👋</h2>
+        <p><a class="button" href="https://get.delta.chat" target="_blank" data-text="InstallText"></a></p>
+    </div>
+</main>
 
-        function reactInput(inputData) {
-            // convert `<FPR>&n=<NAME>...` to `OPENPGP4FPR:<FPR>#n=<NAME>...` url
-            const isValid = !!inputData;
-            var openpgp4fprStr = "OPENPGP4FPR:" + inputData.replace(/&/, "#")
+<script>
+    // this is all the code of this page, there are no other scripts besides the QR code generator.
+    // invite links are `https://i.delta.chat/#<FPR>&a=<ADDR>&n=<NAME>...`,
+    // all data are in the URI fragment, which browsers never send to the server.
+    const invite = window.location.hash.substr(1);
+    const searchParams = new URLSearchParams(invite);
+    const isGroup = searchParams.get("g") || searchParams.get("b");
 
-            var link = document.getElementById("dc-link");
-            link.setAttribute("href", openpgp4fprStr);
+    if (invite) {
+        const openpgp4fprStr = "OPENPGP4FPR:" + invite.replace(/&/, "#");
+        document.getElementById("dc-link").setAttribute("href", openpgp4fprStr);
+        document.getElementById("name").innerText = isGroup || searchParams.get("n") || searchParams.get("a");
+        document.getElementById("join").dataset.text = isGroup ? "JoinGroupText" : "JoinText";
+        QR.renderTextToElement(document.getElementById("qrcode"), openpgp4fprStr);
+        document.getElementById("invite").hidden = false;
+    } else {
+        document.getElementById("no-invite").hidden = false;
+    }
 
-            if (searchParams.get("g") || searchParams.get("b")) {
-                document.getElementById("join").innerText = 'Join';
-            }
+    const texts = {
+        en: {
+            TitleText: 'Connect on Delta Chat',
+            JoinText: 'Say hello to',
+            JoinGroupText: 'Join',
+            ChatText: 'Open Chat',
+            InstallText: 'Install Delta Chat',
+            OtherDeviceText: 'Tap if you have Delta Chat on another device',
+            ScanQRText: 'Scan to open the chat on the other device',
+        },
+        de: {
+            TitleText: 'Über Delta Chat verbinden',
+            JoinText: 'Sage Hallo zu',
+            JoinGroupText: 'Beitreten zu',
+            ChatText: 'Chat öffnen',
+            InstallText: 'Delta Chat installieren',
+            OtherDeviceText: 'Tippe falls du Delta Chat auf einem anderen Gerät hast',
+            ScanQRText: 'Scanne um den Chat auf dem anderen Gerät zu öffnen',
+        },
+        es: {
+            TitleText: 'Conecta en Delta Chat',
+            JoinText: 'Saluda a',
+            JoinGroupText: 'Únete a',
+            ChatText: 'Abrir chat',
+            InstallText: 'Instala Delta Chat',
+            OtherDeviceText: 'Toca aquí si tienes Delta Chat en otro dispositivo',
+            ScanQRText: 'Escanea para abrir el chat en el otro dispositivo',
+        },
+        fr: {
+            TitleText: 'Connecte sur Delta Chat',
+            JoinText: 'Dis bonjour à',
+            JoinGroupText: 'Rejoindre',
+            ChatText: 'Ouvrir discussion',
+            InstallText: 'Installe Delta Chat',
+            OtherDeviceText: 'Appuyer si vous avez Delta Chat sur un autre appareil',
+            ScanQRText: "Scanner pour ouvrir la conversation sur l'autre appareil",
+        },
+        pl: {
+            TitleText: 'Połącz się przez Delta Chat',
+            JoinText: 'Powiedz cześć',
+            JoinGroupText: 'Dołącz',
+            ChatText: 'Otwórz czat',
+            InstallText: 'Zainstaluj Delta Chat',
+            OtherDeviceText: 'Naciśnij, jeśli masz Delta Chat na innym urządzeniu',
+            ScanQRText: 'Zeskanuj, aby otworzyć czat na innym urządzeniu',
+        },
+        ru: {
+            TitleText: 'Общайтесь в Delta Chat',
+            JoinText: 'Поприветствовать',
+            JoinGroupText: 'Присоединиться',
+            ChatText: 'Открыть чат',
+            InstallText: 'Установить Delta Chat',
+            OtherDeviceText: 'Нажмите здесь, если Delta Chat установлен на другом устройстве',
+            ScanQRText: 'Сосканируйте код, чтобы открыть чат на другом устройстве',
+        },
+        zh: {
+            TitleText: '在 Delta Chat 上联系',
+            JoinText: '发一声问候给',
+            JoinGroupText: '加入',
+            ChatText: '打开聊天',
+            InstallText: '安装 Delta Chat',
+            OtherDeviceText: '如果您在其他设备上安装了 Delta Chat，请点击此处',
+            ScanQRText: '扫描此处的二维码以在其他设备上打开聊天',
+        },
+    };
 
-            document.getElementById("name").innerText = searchParams.get("g") || searchParams.get("b") || searchParams.get("n") || searchParams.get("a");
+    // use the first browser language we have texts for; english for anything missing.
+    // chinese from taiwan, hong kong and macau is written in traditional characters, we have no texts for that
+    const lang = navigator.languages.map(l => /^zh-(TW|HK|MO|Hant)/i.test(l) ? "" : l.substr(0, 2))
+        .find(l => texts[l]) || "en";
+    const t = Object.assign({}, texts.en, texts[lang]);
+    document.documentElement.lang = lang;
+    document.title = t.TitleText;
+    document.querySelectorAll("[data-text]").forEach(e => e.innerHTML = t[e.dataset.text]);
+</script>
 
-            if (isValid && !document.querySelector('form').classList.contains('hidden')) {
-                document.querySelector('.share-link').setAttribute('href', '#' + inputData.replace(/openpgp4fpr:/i, '').replace('#', '&'))
-                return document.querySelector('.share-link').classList.remove('hidden');
-            }
-
-            if (isValid) {
-                QR.renderTextToElement(document.getElementById("qrcode"), openpgp4fprStr)
-                document.getElementById('say-hello').classList.remove('hidden')
-            } else {
-                document.querySelector('form').classList.remove('hidden')
-            }
-        };
-
-        // when all apps can generate invite links internally, we may decide to remove on-site generator
-        // and instead show a page with instructions how to generate links in Delta Chat
-        function textareaInput(inputData) {
-            // be idempotent: allow pasting a already generated invite-link to the generator (esp. if generated by the app)
-            if (inputData.startsWith('https://i.delta.chat')) {
-                inputData = inputData.replace(/https:\/\/i.delta.chat\/?#/, '')
-                inputData = inputData.replace(/&/, '#')
-            } else {
-                inputData = inputData.replace(/openpgp4fpr:/i, '')
-            }
-
-            // '#' may be wrongly encoded to '%23' by Safari/iOS; convert it back. see issue #16
-            if (inputData.indexOf('#') == -1) {
-                inputData = inputData.replace(/%23/, '#')
-            }
-
-            reactInput(inputData)
-        }
-
-        reactInput(window.location.hash.substr(1));
-
-        i18next.use(i18nextBrowserLanguageDetector).init({
-            lng: (new URLSearchParams(window.location.search)).get('lang'),
-            fallbackLng: 'en',
-            resources: Object.entries(window.i18n).reduce(function (coll, [key, translation]) {
-                return Object.assign(coll, {
-                    [key]: {
-                        translation,
-                    },
-                });
-            }, {}),
-        }, function () {
-            document.querySelector('title').innerHTML = i18next.t('TitleText');
-            document.querySelector('meta[name="description"]').setAttribute('content', i18next.t('DescriptionText'));
-
-            document.querySelector('.form-blurb').innerHTML = i18next.t('FormBlurbText');
-            document.querySelector('.step-code').innerHTML = i18next.t('StepCodeText');
-            document.querySelector('.step-paste').innerHTML = i18next.t('StepPasteText');
-            document.querySelector('.step-share').innerHTML = i18next.t('StepShareText');
-            document.querySelector('.share-link').innerHTML = i18next.t('ShareLinkText');
-
-            document.querySelector('#join').innerHTML = (searchParams.get("g") || searchParams.get("b")) ? i18next.t('JoinGroupText') : i18next.t('JoinText');
-            document.querySelector('#dc-link').innerHTML = i18next.t('ChatText');
-            document.querySelector('.download').innerHTML = i18next.t('DownloadText');
-            document.querySelector('.other-device').innerHTML = i18next.t('OtherDeviceText');
-            document.querySelector('.scan-qr').innerHTML = i18next.t('ScanQRText');
-        });
-    </script>
 </body>
 </html>

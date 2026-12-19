@@ -5,9 +5,6 @@
     "postinstall": "npx playwright install chromium",
     "build-qr-generator": "esbuild qr-src/qr-code.ts --bundle --minify --format=iife --global-name=QR --outfile=qr.min.js --target=es2015 --banner:js='// THIS is compiled from `qr-src/qr-code.ts` with `npm run build-qr-generator`'"
   },
-  "dependencies": {
-    "i18next": "latest"
-  },
   "devDependencies": {
     "@playwright/test": "latest",
     "http-server": "latest",
