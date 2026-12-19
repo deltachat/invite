@@ -175,7 +175,7 @@
     const group = params.get("g") || params.get("b");
 
     if (invite) {
-        const url = "OPENPGP4FPR:" + invite.replace("&", "#"); // FPR#a=ADDR&n=NAME...
+        const url = "OPENPGP4FPR:" + invite.replace("&", "#"); // only the first & becomes #: FPR#a=ADDR&n=NAME...
         document.getElementById("dc-link").href = url;
         document.getElementById("name").textContent = group || params.get("n") || params.get("a");
         document.getElementById("join").dataset.text = group ? "JoinGroupText" : "JoinText";
