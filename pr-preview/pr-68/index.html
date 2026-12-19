@@ -149,20 +149,20 @@
         <div class="card">
             <h2><span id="join"></span> <b id="name"></b>&nbsp;👋</h2>
             <ol>
-                <li><a class="button" href="https://get.delta.chat" target="_blank" data-text="InstallText"></a></li>
-                <li><a class="button" id="dc-link" href="" data-text="ChatText"></a></li>
+                <li><a class="button" href="https://get.delta.chat" target="_blank" data-text="install"></a></li>
+                <li><a class="button" id="dc-link" href="" data-text="openChat"></a></li>
             </ol>
         </div>
         <details>
-            <summary data-text="OtherDeviceText"></summary>
+            <summary data-text="otherDevice"></summary>
             <div id="qrcode"></div>
-            <p data-text="ScanQRText"></p>
+            <p data-text="scanQr"></p>
         </details>
     </div>
 
     <div id="no-invite" class="card" hidden>
-        <h2><span data-text="JoinText"></span> <b>Delta&nbsp;Chat</b>&nbsp;👋</h2>
-        <p><a class="button" href="https://get.delta.chat" target="_blank" data-text="InstallText"></a></p>
+        <h2><span data-text="sayHello"></span> <b>Delta&nbsp;Chat</b>&nbsp;👋</h2>
+        <p><a class="button" href="https://get.delta.chat" target="_blank" data-text="install"></a></p>
     </div>
 </main>
 
@@ -178,7 +178,7 @@
         const url = "OPENPGP4FPR:" + invite.replace("&", "#"); // only the first & becomes #: FPR#a=ADDR&n=NAME...
         document.getElementById("dc-link").href = url;
         document.getElementById("name").textContent = group || params.get("n") || params.get("a");
-        document.getElementById("join").setAttribute("data-text", group ? "JoinGroupText" : "JoinText");
+        document.getElementById("join").setAttribute("data-text", group ? "joinGroup" : "sayHello");
         QR.renderTextToElement(document.getElementById("qrcode"), url);
         document.getElementById("invite").hidden = false;
     } else {
@@ -187,60 +187,60 @@
 
     const texts = {
         en: {
-            JoinText: 'Say hello to',
-            JoinGroupText: 'Join',
-            ChatText: 'Open Chat',
-            InstallText: 'Install Delta Chat',
-            OtherDeviceText: 'Tap if you have Delta Chat on another device',
-            ScanQRText: 'Scan to open the chat on the other device',
+            sayHello: 'Say hello to',
+            joinGroup: 'Join',
+            openChat: 'Open Chat',
+            install: 'Install Delta Chat',
+            otherDevice: 'Tap if you have Delta Chat on another device',
+            scanQr: 'Scan to open the chat on the other device',
         },
         de: {
-            JoinText: 'Sage Hallo zu',
-            JoinGroupText: 'Beitreten zu',
-            ChatText: 'Chat öffnen',
-            InstallText: 'Delta Chat installieren',
-            OtherDeviceText: 'Tippe falls du Delta Chat auf einem anderen Gerät hast',
-            ScanQRText: 'Scanne um den Chat auf dem anderen Gerät zu öffnen',
+            sayHello: 'Sage Hallo zu',
+            joinGroup: 'Beitreten zu',
+            openChat: 'Chat öffnen',
+            install: 'Delta Chat installieren',
+            otherDevice: 'Tippe falls du Delta Chat auf einem anderen Gerät hast',
+            scanQr: 'Scanne um den Chat auf dem anderen Gerät zu öffnen',
         },
         es: {
-            JoinText: 'Saluda a',
-            JoinGroupText: 'Únete a',
-            ChatText: 'Abrir chat',
-            InstallText: 'Instala Delta Chat',
-            OtherDeviceText: 'Toca aquí si tienes Delta Chat en otro dispositivo',
-            ScanQRText: 'Escanea para abrir el chat en el otro dispositivo',
+            sayHello: 'Saluda a',
+            joinGroup: 'Únete a',
+            openChat: 'Abrir chat',
+            install: 'Instala Delta Chat',
+            otherDevice: 'Toca aquí si tienes Delta Chat en otro dispositivo',
+            scanQr: 'Escanea para abrir el chat en el otro dispositivo',
         },
         fr: {
-            JoinText: 'Dis bonjour à',
-            JoinGroupText: 'Rejoindre',
-            ChatText: 'Ouvrir discussion',
-            InstallText: 'Installe Delta Chat',
-            OtherDeviceText: 'Appuyer si vous avez Delta Chat sur un autre appareil',
-            ScanQRText: "Scanner pour ouvrir la conversation sur l'autre appareil",
+            sayHello: 'Dis bonjour à',
+            joinGroup: 'Rejoindre',
+            openChat: 'Ouvrir discussion',
+            install: 'Installe Delta Chat',
+            otherDevice: 'Appuyer si vous avez Delta Chat sur un autre appareil',
+            scanQr: "Scanner pour ouvrir la conversation sur l'autre appareil",
         },
         pl: {
-            JoinText: 'Powiedz cześć',
-            JoinGroupText: 'Dołącz',
-            ChatText: 'Otwórz czat',
-            InstallText: 'Zainstaluj Delta Chat',
-            OtherDeviceText: 'Naciśnij, jeśli masz Delta Chat na innym urządzeniu',
-            ScanQRText: 'Zeskanuj, aby otworzyć czat na innym urządzeniu',
+            sayHello: 'Powiedz cześć',
+            joinGroup: 'Dołącz',
+            openChat: 'Otwórz czat',
+            install: 'Zainstaluj Delta Chat',
+            otherDevice: 'Naciśnij, jeśli masz Delta Chat na innym urządzeniu',
+            scanQr: 'Zeskanuj, aby otworzyć czat na innym urządzeniu',
         },
         ru: {
-            JoinText: 'Поприветствовать',
-            JoinGroupText: 'Присоединиться',
-            ChatText: 'Открыть чат',
-            InstallText: 'Установить Delta Chat',
-            OtherDeviceText: 'Нажмите здесь, если Delta Chat установлен на другом устройстве',
-            ScanQRText: 'Сосканируйте код, чтобы открыть чат на другом устройстве',
+            sayHello: 'Поприветствовать',
+            joinGroup: 'Присоединиться',
+            openChat: 'Открыть чат',
+            install: 'Установить Delta Chat',
+            otherDevice: 'Нажмите здесь, если Delta Chat установлен на другом устройстве',
+            scanQr: 'Сосканируйте код, чтобы открыть чат на другом устройстве',
         },
         zh: {
-            JoinText: '发一声问候给',
-            JoinGroupText: '加入',
-            ChatText: '打开聊天',
-            InstallText: '安装 Delta Chat',
-            OtherDeviceText: '如果您在其他设备上安装了 Delta Chat，请点击此处',
-            ScanQRText: '扫描此处的二维码以在其他设备上打开聊天',
+            sayHello: '发一声问候给',
+            joinGroup: '加入',
+            openChat: '打开聊天',
+            install: '安装 Delta Chat',
+            otherDevice: '如果您在其他设备上安装了 Delta Chat，请点击此处',
+            scanQr: '扫描此处的二维码以在其他设备上打开聊天',
         },
     };
 
