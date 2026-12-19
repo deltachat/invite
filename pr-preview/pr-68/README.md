@@ -25,10 +25,10 @@ https://i.delta.chat/#807051AD3E806754D35B209D788D9A0DDEAC3DB7&a=alice%40example
 To create real invite links,
 open Delta Chat and select **QR code → Share Invite Link**
 
-Note, that all data are added to the [URI Fragment](https://en.wikipedia.org/wiki/URI_fragment),
-by that, no user data is sent to the server.
-
 ## Privacy
+
+All data are added to the [URI Fragment](https://en.wikipedia.org/wiki/URI_fragment),
+the part after the `#`, which browsers never send to the server.
 
 <https://i.delta.chat> does not get any user data that way
 and only exists to deliver some static files.
