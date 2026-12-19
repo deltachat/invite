@@ -260,8 +260,10 @@
         },
     };
 
-    // use the first browser language we have texts for; english for anything missing
-    const lang = navigator.languages.map(l => l.substr(0, 2)).find(l => texts[l]) || "en";
+    // use the first browser language we have texts for; english for anything missing.
+    // chinese from taiwan, hong kong and macau is written in traditional characters, we have no texts for that
+    const lang = navigator.languages.map(l => /^zh-(TW|HK|MO|Hant)/i.test(l) ? "" : l.substr(0, 2))
+        .find(l => texts[l]) || "en";
     const t = Object.assign({}, texts.en, texts[lang]);
     document.documentElement.lang = lang;
     document.title = t.TitleText;
