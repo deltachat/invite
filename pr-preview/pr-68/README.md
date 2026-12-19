@@ -28,6 +28,8 @@ open Delta Chat and select **QR code → Share Invite Link**
 Note, that all data are added to the [URI Fragment](https://en.wikipedia.org/wiki/URI_fragment),
 by that, no user data is sent to the server.
 
+## Privacy
+
 <https://i.delta.chat> does not get any user data that way
 and only exists to deliver some static files.
 
@@ -39,7 +41,7 @@ Also, the network tab of your browser's developer tools shows
 that the page makes no requests after loading.
 
 
-### Translations
+## Translations
 
 The texts are in `texts` at the end of [`index.html`](index.html).
 To add a language, copy the `en` block, translate the texts
@@ -47,7 +49,7 @@ and add the language code to the list in [`ui-test-_localize.js`](ui-test-_local
 The page uses the first browser language it has texts for, English otherwise.
 
 
-### Developing
+## Developing
 
 You can clone this repository, edit the files and open `index.html` -
 as everything's static[^1], you can test and play around.
