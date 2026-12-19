@@ -21,6 +21,8 @@ const kDefaultRoute = 'file://' + __dirname + '/index.html';
 
       it('localizes install', () => expect(page.locator('#no-invite .button')).toHaveText(t.InstallText));
 
+      it('uses headline as title', () => expect(page).toHaveTitle(t.JoinText + ' Delta\u00a0Chat\u00a0👋'));
+
     });
 
     context('with info', () => {
@@ -28,6 +30,8 @@ const kDefaultRoute = 'file://' + __dirname + '/index.html';
       before(() => DCVisit(kDefaultRoute + '#&a=alfa&n=' + Math.random().toString(), lang));
 
       it('localizes join', () => expect(page.locator('#join')).toHaveText(t.JoinText));
+
+      it('uses headline as title', async () => expect(page).toHaveTitle(await page.locator('#invite h2').textContent()));
 
       it('localizes install', () => expect(page.locator('#invite [href="https://get.delta.chat"]')).toHaveText(t.InstallText));
 

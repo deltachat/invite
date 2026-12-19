@@ -258,6 +258,7 @@
     const t = Object.assign({}, texts.en, texts[lang]);
     document.documentElement.lang = lang;
     document.querySelectorAll("[data-text]").forEach(e => e.textContent = t[e.dataset.text]);
+    document.title = document.querySelector(invite ? "#invite h2" : "#no-invite h2").textContent;
 </script>
 
 </body>
