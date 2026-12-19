@@ -1,6 +1,6 @@
 const kDefaultRoute = 'file://' + __dirname + '/index.html';
 
-['en', 'de', 'fr', 'ru'].forEach(function (lang) {
+['en', 'de', 'es', 'fr', 'pl', 'ru', 'zh'].forEach(function (lang) {
 
   describe('DCInvite_Localize-' + lang, () => {
 
