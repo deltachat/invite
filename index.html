@@ -178,7 +178,7 @@
         const url = "OPENPGP4FPR:" + invite.replace("&", "#"); // only the first & becomes #: FPR#a=ADDR&n=NAME...
         document.getElementById("dc-link").href = url;
         document.getElementById("name").textContent = group || params.get("n") || params.get("a");
-        document.getElementById("join").dataset.text = group ? "JoinGroupText" : "JoinText";
+        document.getElementById("join").setAttribute("data-text", group ? "JoinGroupText" : "JoinText");
         QR.renderTextToElement(document.getElementById("qrcode"), url);
         document.getElementById("invite").hidden = false;
     } else {
@@ -248,7 +248,7 @@
     const lang = navigator.languages.map(l => l.substring(0, 2)).find(l => texts[l]) || "en";
     const t = texts[lang];
     document.documentElement.lang = lang;
-    document.querySelectorAll("[data-text]").forEach(e => e.textContent = t[e.dataset.text]);
+    document.querySelectorAll("[data-text]").forEach(e => e.textContent = t[e.getAttribute("data-text")]);
     document.title = document.querySelector(invite ? "#invite h2" : "#no-invite h2").textContent;
 </script>
 
