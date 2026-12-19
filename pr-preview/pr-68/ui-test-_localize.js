@@ -1,23 +1,17 @@
 const kDefaultRoute = 'file://' + __dirname + '/index.html';
 
-// browser language -> expected page language
-Object.entries({
-  'en': 'en', 'de': 'de', 'es': 'es', 'fr': 'fr', 'pl': 'pl', 'ru': 'ru',
-  'zh-CN': 'zh', 'zh-TW': 'en', 'zh-HK': 'en',
-}).forEach(function ([locale, lang]) {
+['en', 'de', 'es', 'fr', 'pl', 'ru', 'zh'].forEach(function (lang) {
 
-  describe('DCInvite_Localize-' + locale, () => {
+  describe('DCInvite_Localize-' + lang, () => {
 
     let t;
 
     before(async () => {
-      await DCVisit(kDefaultRoute, locale);
+      await DCVisit(kDefaultRoute, lang);
       t = await page.evaluate(() => t);
     });
 
     it('sets language', () => expect(page.locator('html')).toHaveAttribute('lang', lang));
-
-    it('localizes title', () => expect(page).toHaveTitle(t.TitleText));
 
     it('localizes logo', () => expect(page.locator('.logo-text')).toHaveText('Delta Chat'));
 
@@ -31,7 +25,7 @@ Object.entries({
 
     context('with info', () => {
 
-      before(() => DCVisit(kDefaultRoute + '#&a=alfa&n=' + Math.random().toString(), locale));
+      before(() => DCVisit(kDefaultRoute + '#&a=alfa&n=' + Math.random().toString(), lang));
 
       it('localizes join', () => expect(page.locator('#join')).toHaveText(t.JoinText));
 
@@ -45,7 +39,7 @@ Object.entries({
 
     context('with info (group)', () => {
 
-      before(() => DCVisit(kDefaultRoute + '#&g=' + Math.random().toString(), locale));
+      before(() => DCVisit(kDefaultRoute + '#&g=' + Math.random().toString(), lang));
 
       it('localizes group join', () => expect(page.locator('#join')).toHaveText(t.JoinGroupText));
 
@@ -53,7 +47,7 @@ Object.entries({
 
     context('with info (broadcast)', () => {
 
-      before(() => DCVisit(kDefaultRoute + '#&b=' + Math.random().toString(), locale));
+      before(() => DCVisit(kDefaultRoute + '#&b=' + Math.random().toString(), lang));
 
       it('localizes broadcast join', () => expect(page.locator('#join')).toHaveText(t.JoinGroupText));
 

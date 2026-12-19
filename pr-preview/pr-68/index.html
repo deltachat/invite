@@ -196,7 +196,6 @@
 
     const texts = {
         en: {
-            TitleText: 'Connect on Delta Chat',
             JoinText: 'Say hello to',
             JoinGroupText: 'Join',
             ChatText: 'Open Chat',
@@ -205,7 +204,6 @@
             ScanQRText: 'Scan to open the chat on the other device',
         },
         de: {
-            TitleText: 'Über Delta Chat verbinden',
             JoinText: 'Sage Hallo zu',
             JoinGroupText: 'Beitreten zu',
             ChatText: 'Chat öffnen',
@@ -214,7 +212,6 @@
             ScanQRText: 'Scanne um den Chat auf dem anderen Gerät zu öffnen',
         },
         es: {
-            TitleText: 'Conecta en Delta Chat',
             JoinText: 'Saluda a',
             JoinGroupText: 'Únete a',
             ChatText: 'Abrir chat',
@@ -223,7 +220,6 @@
             ScanQRText: 'Escanea para abrir el chat en el otro dispositivo',
         },
         fr: {
-            TitleText: 'Connecte sur Delta Chat',
             JoinText: 'Dis bonjour à',
             JoinGroupText: 'Rejoindre',
             ChatText: 'Ouvrir discussion',
@@ -232,7 +228,6 @@
             ScanQRText: "Scanner pour ouvrir la conversation sur l'autre appareil",
         },
         pl: {
-            TitleText: 'Połącz się przez Delta Chat',
             JoinText: 'Powiedz cześć',
             JoinGroupText: 'Dołącz',
             ChatText: 'Otwórz czat',
@@ -241,7 +236,6 @@
             ScanQRText: 'Zeskanuj, aby otworzyć czat na innym urządzeniu',
         },
         ru: {
-            TitleText: 'Общайтесь в Delta Chat',
             JoinText: 'Поприветствовать',
             JoinGroupText: 'Присоединиться',
             ChatText: 'Открыть чат',
@@ -250,7 +244,6 @@
             ScanQRText: 'Сосканируйте код, чтобы открыть чат на другом устройстве',
         },
         zh: {
-            TitleText: '在 Delta Chat 上联系',
             JoinText: '发一声问候给',
             JoinGroupText: '加入',
             ChatText: '打开聊天',
@@ -260,14 +253,11 @@
         },
     };
 
-    // use the first browser language we have texts for; english for anything missing.
-    // chinese from taiwan, hong kong and macau is written in traditional characters, we have no texts for that
-    const lang = navigator.languages.map(l => /^zh-(TW|HK|MO|Hant)/i.test(l) ? "" : l.substr(0, 2))
-        .find(l => texts[l]) || "en";
+    // use the first browser language we have texts for; english for anything missing
+    const lang = navigator.languages.map(l => l.substr(0, 2)).find(l => texts[l]) || "en";
     const t = Object.assign({}, texts.en, texts[lang]);
     document.documentElement.lang = lang;
-    document.title = t.TitleText;
-    document.querySelectorAll("[data-text]").forEach(e => e.innerHTML = t[e.dataset.text]);
+    document.querySelectorAll("[data-text]").forEach(e => e.textContent = t[e.dataset.text]);
 </script>
 
 </body>
