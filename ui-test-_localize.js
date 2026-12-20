@@ -37,7 +37,7 @@ const kDefaultRoute = 'file://' + __dirname + '/index.html';
 
       it('localizes chat', () => expect(page.locator('#open')).toHaveText(t.openChat));
 
-      it('localizes other-device', () => expect(page.locator('summary')).toHaveText(t.otherDevice));
+      it('localizes scan', () => expect(page.locator('#invite p')).toHaveText(t.scanQr));
 
     });
 
