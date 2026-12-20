@@ -150,7 +150,7 @@
             <h2><span id="join"></span> <b id="name"></b>&nbsp;👋</h2>
             <ol>
                 <li><a class="button" href="https://get.delta.chat" target="_blank" data-text="install"></a></li>
-                <li><a class="button" id="dc-link" href="" data-text="openChat"></a></li>
+                <li><a class="button" id="open" href="" data-text="openChat"></a></li>
             </ol>
         </div>
         <details>
@@ -175,11 +175,10 @@
     const group = params.get("g") || params.get("b");
 
     if (invite) {
-        const url = "OPENPGP4FPR:" + invite.replace("&", "#"); // only the first & becomes #: FPR#a=ADDR&n=NAME...
-        document.getElementById("dc-link").href = url;
-        document.getElementById("name").textContent = group || params.get("n") || params.get("a");
         document.getElementById("join").setAttribute("data-text", group ? "joinGroup" : "sayHello");
-        QR.renderTextToElement(document.getElementById("qrcode"), url);
+        document.getElementById("name").textContent = group || params.get("n") || params.get("a");
+        document.getElementById("open").href = "OPENPGP4FPR:" + invite.replace("&", "#"); // first & becomes #: FPR#a=ADDR&n=NAME...
+        QR.renderTextToElement(document.getElementById("qrcode"), "https://i.delta.chat/#" + invite);
         document.getElementById("invite").hidden = false;
     } else {
         document.getElementById("no-invite").hidden = false;
