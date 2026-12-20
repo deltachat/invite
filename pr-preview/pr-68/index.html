@@ -108,13 +108,9 @@
             text-align: center;
         }
 
-        details {
+        #invite p {
             margin-top: 3em;
-        }
-
-        summary {
-            color: #0077b6;
-            cursor: pointer;
+            text-align: center;
         }
 
         #qrcode {
@@ -153,11 +149,8 @@
                 <li><a class="button" id="open" href="" data-text="openChat"></a></li>
             </ol>
         </div>
-        <details>
-            <summary data-text="otherDevice"></summary>
-            <div id="qrcode"></div>
-            <p data-text="scanQr"></p>
-        </details>
+        <p data-text="scanQr"></p>
+        <div id="qrcode"></div>
     </div>
 
     <div id="no-invite" class="card" hidden>
@@ -190,56 +183,49 @@
             joinGroup: 'Join',
             install: 'Install Delta Chat',
             openChat: 'Open Chat',
-            otherDevice: 'Tap if you have Delta Chat on another device',
-            scanQr: 'Scan to open the chat on the other device',
+            scanQr: 'Or scan to continue on another device',
         },
         de: {
             sayHello: 'Sage Hallo zu',
             joinGroup: 'Beitreten zu',
             install: 'Delta Chat installieren',
             openChat: 'Chat öffnen',
-            otherDevice: 'Tippe falls du Delta Chat auf einem anderen Gerät hast',
-            scanQr: 'Scanne um den Chat auf dem anderen Gerät zu öffnen',
+            scanQr: 'Oder scanne, um auf einem anderen Gerät fortzufahren',
         },
         es: {
             sayHello: 'Saluda a',
             joinGroup: 'Únete a',
             install: 'Instala Delta Chat',
             openChat: 'Abrir chat',
-            otherDevice: 'Toca aquí si tienes Delta Chat en otro dispositivo',
-            scanQr: 'Escanea para abrir el chat en el otro dispositivo',
+            scanQr: 'O escanea para continuar en otro dispositivo',
         },
         fr: {
             sayHello: 'Dis bonjour à',
             joinGroup: 'Rejoindre',
             install: 'Installe Delta Chat',
             openChat: 'Ouvrir discussion',
-            otherDevice: 'Appuyer si vous avez Delta Chat sur un autre appareil',
-            scanQr: "Scanner pour ouvrir la conversation sur l'autre appareil",
+            scanQr: 'Ou scanner pour continuer sur un autre appareil',
         },
         pl: {
             sayHello: 'Powiedz cześć',
             joinGroup: 'Dołącz',
             install: 'Zainstaluj Delta Chat',
             openChat: 'Otwórz czat',
-            otherDevice: 'Naciśnij, jeśli masz Delta Chat na innym urządzeniu',
-            scanQr: 'Zeskanuj, aby otworzyć czat na innym urządzeniu',
+            scanQr: 'Lub zeskanuj, aby kontynuować na innym urządzeniu',
         },
         ru: {
             sayHello: 'Поприветствовать',
             joinGroup: 'Присоединиться',
             install: 'Установить Delta Chat',
             openChat: 'Открыть чат',
-            otherDevice: 'Нажмите здесь, если Delta Chat установлен на другом устройстве',
-            scanQr: 'Сосканируйте код, чтобы открыть чат на другом устройстве',
+            scanQr: 'Или отсканируйте, чтобы продолжить на другом устройстве',
         },
         zh: {
             sayHello: '发一声问候给',
             joinGroup: '加入',
             install: '安装 Delta Chat',
             openChat: '打开聊天',
-            otherDevice: '如果您在其他设备上安装了 Delta Chat，请点击此处',
-            scanQr: '扫描此处的二维码以在其他设备上打开聊天',
+            scanQr: '或扫描二维码，在其他设备上继续',
         },
     };
 
