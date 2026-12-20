@@ -11,15 +11,14 @@ If recipients tap the links, they are
 either offered to install Delta Chat and tap an "Open Chat" link
 or, depending on the platform, an installed Delta Chat opens directly.
 
-Alternatively, you can scan a QR code to continue on another device,
-that may or may not have Delta Chat installed (the QR code contains the URL again)
+Alternatively, you can scan a QR code to continue on another device
+that may or may not have Delta Chat installed (the QR code contains the URL again).
 
 Example:
 
 ```
 https://i.delta.chat/#807051AD3E806754D35B209D788D9A0DDEAC3DB7&a=alice%40example.org&n=&i=7c5GSncKpIf&s=56k2HTPQCMd
 ```
-
 
 The links contain the same data as Delta Chat's [OPENPGP4FPR](https://github.com/deltachat/interface/blob/master/uri-schemes.md#openpgp4fpr-) QR codes,
 but with OPENPGP4FPR scheme removed.

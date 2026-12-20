@@ -35,7 +35,7 @@ const kDefaultRoute = 'file://' + __dirname + '/index.html';
 
       it('localizes install', () => expect(page.locator('#invite [href="https://get.delta.chat"]')).toHaveText(t.install));
 
-      it('localizes chat', () => expect(page.locator('#dc-link')).toHaveText(t.openChat));
+      it('localizes chat', () => expect(page.locator('#open')).toHaveText(t.openChat));
 
       it('localizes other-device', () => expect(page.locator('summary')).toHaveText(t.otherDevice));
 
