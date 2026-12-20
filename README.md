@@ -14,7 +14,7 @@ either offered to install Delta Chat and tap an "Open Chat" link
 or, depending on the platform, an installed Delta Chat opens directly.
 
 The links contain the same data as Delta Chat's [OPENPGP4FPR](https://github.com/deltachat/interface/blob/master/uri-schemes.md#openpgp4fpr-) QR codes,
-but with OPENPGP4FPR scheme removed and the first `#` written as `&`.
+but with OPENPGP4FPR scheme removed.
 
 Example:
 
