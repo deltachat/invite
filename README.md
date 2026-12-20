@@ -1,10 +1,8 @@
 # Invite Links for Delta Chat
 
 This repository contains the files for <https://i.delta.chat>
-which is used to handle so called "Invite Links".
-
-"Invite Links" are an alternative
-to scan each other's QR code to get in contact or to join groups.
+which is used to handle so called "Invite Links",
+an alternative to get in contact **remotely** if you are not face-to-face.
 
 You can share these links over any 3rd party platform that allows direct messaging.
 Avoid sharing the links publicly.
@@ -13,14 +11,18 @@ If recipients tap the links, they are
 either offered to install Delta Chat and tap an "Open Chat" link
 or, depending on the platform, an installed Delta Chat opens directly.
 
-The links contain the same data as Delta Chat's [OPENPGP4FPR](https://github.com/deltachat/interface/blob/master/uri-schemes.md#openpgp4fpr-) QR codes,
-but with OPENPGP4FPR scheme removed.
+Alternatively, you can scan a QR code to continue on another device,
+that may or may not have Delta Chat installed (the QR code contains the URL again)
 
 Example:
 
 ```
 https://i.delta.chat/#807051AD3E806754D35B209D788D9A0DDEAC3DB7&a=alice%40example.org&n=&i=7c5GSncKpIf&s=56k2HTPQCMd
 ```
+
+
+The links contain the same data as Delta Chat's [OPENPGP4FPR](https://github.com/deltachat/interface/blob/master/uri-schemes.md#openpgp4fpr-) QR codes,
+but with OPENPGP4FPR scheme removed.
 
 To create real invite links,
 open Delta Chat and select **QR code → Share Invite Link**
