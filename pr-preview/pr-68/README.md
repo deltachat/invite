@@ -10,6 +10,7 @@ Avoid sharing the links publicly.
 If recipients tap the links, they are
 either offered to install Delta Chat and tap an "Open Chat" link
 or, depending on the platform, an installed Delta Chat opens directly.
+In that case, the page is not even loaded, so it does not matter if the server is down.
 
 Alternatively, you can scan a QR code to continue on another device
 that may or may not have Delta Chat installed (the QR code contains the URL again).
