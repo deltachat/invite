@@ -143,7 +143,7 @@
         <div class="card">
             <h2><span id="join"></span> <b id="name"></b>&nbsp;👋</h2>
             <ol>
-                <li><a class="button" href="https://get.delta.chat" target="_blank" data-text="install"></a></li>
+                <li><a class="button" id="install" href="https://get.delta.chat" target="_blank" data-text="install"></a></li>
                 <li><a class="button" id="open" href="" data-text="openChat"></a></li>
             </ol>
         </div>
@@ -160,7 +160,8 @@
 <script>
     // This is all code of this page, besides the QR code generator.
     // It only reads the invite from the URL after the `#`, which browsers never send to any server,
-    // and shows it on the page. Nothing is sent or stored.
+    // and shows it on the page. Nothing is sent or stored,
+    // only "Install" copies the invite to the clipboard, so Delta Chat can continue with it after installation.
     const invite = location.hash.substring(1); // FPR&a=ADDR&n=NAME...
     const params = new URLSearchParams(invite);
     const group = params.get("g") || params.get("b");
@@ -169,7 +170,9 @@
         document.getElementById("join").setAttribute("data-text", group ? "joinGroup" : "sayHello");
         document.getElementById("name").textContent = group || params.get("n") || params.get("a");
         document.getElementById("open").href = "OPENPGP4FPR:" + invite.replace("&", "#"); // first & becomes #: FPR#a=ADDR&n=NAME...
-        QR.renderTextToElement(document.getElementById("qrcode"), "https://i.delta.chat/#" + invite);
+        const link = "https://i.delta.chat/#" + invite;
+        document.getElementById("install").onclick = () => navigator.clipboard.writeText(link);
+        QR.renderTextToElement(document.getElementById("qrcode"), link);
         document.getElementById("invite").hidden = false;
     } else {
         document.getElementById("no-invite").hidden = false;

@@ -38,6 +38,20 @@ describe('DCInvite_Misc', () => {
 
   });
 
+  context('install', () => {
+
+    const invite = 'FPR&a=alfa&n=' + Math.random().toString();
+
+    before(async () => {
+      await DCVisit(kDefaultRoute + '#' + invite);
+      await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+      await page.click('#install');
+    });
+
+    it('copies invite link', async () => expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('https://i.delta.chat/#' + invite));
+
+  });
+
   context('broadcast', () => {
 
     const broadcast = Math.random().toString();
