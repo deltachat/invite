@@ -1,0 +1,26 @@
+name: PR Preview
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, closed]
+
+permissions: {}
+
+concurrency: preview-${{ github.ref }}
+
+jobs:
+  preview:
+    # forks get no write token, so previews only work for branches in this repo
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write       # push the preview to the gh-pages branch
+      pull-requests: write  # post the preview link as a comment
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        persist-credentials: false
+    - uses: rossjrw/pr-preview-action@873417d2df72380da1f3978378fb58560bcde976 # v1.8.2
+      with:
+        qr-code: false
+        wait-for-pages-deployment: true
