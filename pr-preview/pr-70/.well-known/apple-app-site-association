@@ -1,0 +1,18 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["8Y86453UA8.chat.delta", "8Y86453UA8.chat.delta.desktop.electron", "8Y86453UA8.chat.delta.desktop.tauri", "chat.delta.desktop.tauri"],
+        "components": [
+          {
+            "#": "*&i*",
+            "comment": "Matches any URL with a fragment that contains &i and instructs the system to open it"
+          }
+        ]
+      }
+    ]
+  },
+  "appclips": {
+    "apps": ["8Y86453UA8.chat.delta.Clip"]
+  }
+}
