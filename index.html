@@ -31,9 +31,9 @@
             color: #0077b6;
         }
 
-        header {
+        footer {
             padding: 12px 16px;
-            border-bottom: 1px solid #e5e5e5;
+            border-top: 1px solid #e5e5e5;
         }
 
         .logo {
@@ -41,9 +41,11 @@
             justify-content: center;
             align-items: center;
             gap: 8px;
-            font-size: 1.25rem;
-            font-weight: 700;
-            color: inherit;
+            color: #999;
+        }
+
+        .logo img {
+            filter: grayscale(1) brightness(2.1); /* #364e59 of the logo becomes about #999 */
         }
 
         main {
@@ -98,7 +100,7 @@
             display: inline-block;
             padding: 0.4em 1.1em;
             border-radius: 999px;
-            background: #364e59;
+            background: #0077b6;
             font-weight: 600;
             color: #fff;
         }
@@ -120,19 +122,12 @@
 </head>
 <body>
 
-<header>
-    <a class="logo" href="https://delta.chat">
-        <img src="logo.svg" width="32" height="32" alt="" />
-        <span class="logo-text">Delta Chat</span>
-    </a>
-</header>
-
 <main>
     <noscript>
         <div class="card">
             <h2>You've disabled JavaScript &ndash;<br>no problem:</h2>
             <ol>
-                <li><a class="button" href="https://get.delta.chat" target="_blank">Install Delta Chat</a></li>
+                <li><a class="button" href="https://delta.chat/download" target="_blank">Install Delta Chat</a></li>
                 <li><span><b>Copy</b> the URL of this browser window, including all text after the <b>#</b></span></li>
                 <li><span>In Delta Chat, <b>paste</b> it where you scan QR codes</span></li>
             </ol>
@@ -143,7 +138,7 @@
         <div class="card">
             <h2><span id="join"></span> <b id="name"></b>&nbsp;👋</h2>
             <ol>
-                <li><a class="button" id="install" href="https://get.delta.chat" target="_blank" data-text="install"></a></li>
+                <li><a class="button" id="install" href="https://delta.chat/download" target="_blank" data-text="install"></a></li>
                 <li><a class="button" id="open" href="" data-text="openChat"></a></li>
             </ol>
         </div>
@@ -153,9 +148,16 @@
 
     <div id="no-invite" class="card" hidden>
         <h2><span data-text="sayHello"></span> <b>Delta&nbsp;Chat</b>&nbsp;👋</h2>
-        <p><a class="button" href="https://get.delta.chat" target="_blank" data-text="install"></a></p>
+        <p><a class="button" href="https://delta.chat/download" target="_blank" data-text="install"></a></p>
     </div>
 </main>
+
+<footer>
+    <a class="logo" href="https://delta.chat" target="_blank">
+        <img src="logo.svg" width="20" height="20" alt="" />
+        <span class="logo-text">Delta Chat</span>
+    </a>
+</footer>
 
 <script>
     // This is all code of this page, besides the QR code generator.
