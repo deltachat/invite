@@ -65,6 +65,10 @@
             font-weight: normal;
         }
 
+        #invite h2::after, #no-invite h2::after {
+            content: "\a0👋";
+        }
+
         ol {
             counter-reset: step;
             list-style: none;
@@ -133,7 +137,7 @@
 
     <div id="invite" hidden>
         <div class="card">
-            <h2><span id="join"></span> <b id="name"></b>&nbsp;👋</h2>
+            <h2><span id="join"></span> <b id="name"></b></h2>
             <ol>
                 <li><a class="button" id="install" href="https://delta.chat/download" target="_blank" data-text="install"></a></li>
                 <li><a class="button" id="open" href="" data-text="openChat"></a></li>
@@ -144,7 +148,7 @@
     </div>
 
     <div id="no-invite" class="card" hidden>
-        <h2><span data-text="sayHello"></span> <b>Delta&nbsp;Chat</b>&nbsp;👋</h2>
+        <h2><span data-text="sayHello"></span> <b>Delta&nbsp;Chat</b></h2>
         <p><a class="button" href="https://delta.chat/download" target="_blank" data-text="install"></a></p>
     </div>
 </main>

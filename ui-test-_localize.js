@@ -17,11 +17,11 @@ const kDefaultRoute = 'file://' + __dirname + '/index.html';
 
     context('without info', () => {
 
-      it('localizes say hello', () => expect(page.locator('#no-invite h2')).toHaveText(t.sayHello + ' Delta\u00a0Chat\u00a0👋'));
+      it('localizes say hello', () => expect(page.locator('#no-invite h2')).toHaveText(t.sayHello + ' Delta\u00a0Chat'));
 
       it('localizes install', () => expect(page.locator('#no-invite .button')).toHaveText(t.install));
 
-      it('uses headline as title', () => expect(page).toHaveTitle(t.sayHello + ' Delta\u00a0Chat\u00a0👋'));
+      it('uses headline as title', () => expect(page).toHaveTitle(t.sayHello + ' Delta\u00a0Chat'));
 
     });
 
