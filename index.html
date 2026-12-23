@@ -13,7 +13,7 @@
     <meta property="og:image" content="https://i.delta.chat/social.png">
     <meta property="og:url" content="https://i.delta.chat">
 
-    <link rel="icon" href="logo.svg" sizes="any" type="image/svg+xml">
+    <link rel="icon" href="favicon.svg" sizes="any" type="image/svg+xml">
 
     <script src="./qr.min.js"></script>
 
@@ -32,20 +32,17 @@
         }
 
         footer {
+            display: flex;
+            justify-content: center;
             padding: 12px 16px;
             border-top: 1px solid #e5e5e5;
         }
 
         .logo {
             display: flex;
-            justify-content: center;
             align-items: center;
             gap: 8px;
             color: #999;
-        }
-
-        .logo img {
-            filter: grayscale(1) brightness(2.1); /* #364e59 of the logo becomes about #999 */
         }
 
         main {
@@ -154,7 +151,7 @@
 
 <footer>
     <a class="logo" href="https://delta.chat" target="_blank">
-        <img src="logo.svg" width="20" height="20" alt="" />
+        <img src="footer.svg" width="20" height="20" alt="" />
         <span class="logo-text">Delta Chat</span>
     </a>
 </footer>
